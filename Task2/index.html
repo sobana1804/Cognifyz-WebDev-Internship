@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Level 1 - Task 2</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body { font-family: Arial, sans-serif; background: #f5f7fa; }
+
+    nav {
+      background: #1a1a2e;
+      padding: 0 40px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    nav .logo { color: #e94560; font-size: 1.3rem; font-weight: bold; }
+    nav span   { color: #aaa; font-size: 0.9rem; }
+
+    .page-title { text-align: center; padding: 40px 20px 10px; }
+    .page-title h1 { font-size: 1.9rem; color: #1a1a2e; }
+    .page-title p  { color: #888; margin-top: 6px; }
+
+    .tasks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      justify-content: center;
+      padding: 36px 24px 60px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 14px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      padding: 30px 24px;
+      width: 280px;
+      text-align: center;
+    }
+    .card .badge {
+      background: #fff0f3;
+      color: #e94560;
+      font-size: 0.75rem;
+      font-weight: bold;
+      padding: 4px 12px;
+      border-radius: 20px;
+      display: inline-block;
+      margin-bottom: 12px;
+    }
+    .card h2 { font-size: 1.1rem; color: #1a1a2e; margin-bottom: 8px; }
+    .card p  { font-size: 0.88rem; color: #888; line-height: 1.6; margin-bottom: 20px; }
+
+    /* Part 1 - Color Button */
+    #colorBtn {
+      padding: 12px 28px;
+      font-size: 1rem;
+      font-weight: bold;
+      background: #e94560;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    /* Part 2 - Greeting */
+    #greetBtn {
+      padding: 12px 28px;
+      font-size: 1rem;
+      font-weight: bold;
+      background: #1a1a2e;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    #greetMsg {
+      margin-top: 14px;
+      font-size: 1rem;
+      font-weight: bold;
+      color: #e94560;
+      min-height: 24px;
+    }
+
+    /* Part 3 - Calculator */
+    .calc-inputs { display: flex; gap: 10px; justify-content: center; margin-bottom: 14px; }
+    .calc-inputs input {
+      width: 90px;
+      padding: 10px;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 1rem;
+      text-align: center;
+      outline: none;
+    }
+    .calc-inputs input:focus { border-color: #e94560; }
+    #calcBtn {
+      padding: 10px 28px;
+      background: #e94560;
+      color: white;
+      font-size: 1rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    #calcResult {
+      margin-top: 14px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: #1a1a2e;
+      min-height: 24px;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">Cognifyz</div>
+    <span>Level 1 – Task 2 | JavaScript</span>
+  </nav>
+
+  <div class="page-title">
+    <h1>JavaScript Interactions</h1>
+    <p>Three mini-projects using JavaScript</p>
+  </div>
+
+  <div class="tasks">
+
+    <!-- PART 1: Color changing button -->
+    <div class="card">
+      <div class="badge">Task 2.1</div>
+      <h2>Color-Changing Button</h2>
+      <p>Click the button — it changes color every time!</p>
+      <button id="colorBtn" onclick="changeColor()">Click Me!</button>
+    </div>
+
+    <!-- PART 2: Time-based greeting -->
+    <div class="card">
+      <div class="badge">Task 2.2</div>
+      <h2>Time-Based Greeting</h2>
+      <p>Shows a greeting based on the current time of day.</p>
+      <button id="greetBtn" onclick="showGreeting()">Get Greeting</button>
+      <div id="greetMsg"></div>
+    </div>
+
+    <!-- PART 3: Calculator -->
+    <div class="card">
+      <div class="badge">Task 2.3</div>
+      <h2>Basic Calculator</h2>
+      <p>Enter two numbers and click Add.</p>
+      <div class="calc-inputs">
+        <input type="number" id="num1" placeholder="12" />
+        <input type="number" id="num2" placeholder="8" />
+      </div>
+      <button id="calcBtn" onclick="addNumbers()">Add ➕</button>
+      <div id="calcResult"></div>
+    </div>
+
+  </div>
+
+  <script>
+    // PART 1 — Change button color on click
+    const colors = ['#e94560','#3a86ff','#06d6a0','#fb5607','#8338ec','#ffbe0b'];
+    let colorIndex = 0;
+
+    function changeColor() {
+      colorIndex = (colorIndex + 1) % colors.length;
+      document.getElementById('colorBtn').style.background = colors[colorIndex];
+    }
+
+    // PART 2 — Greeting based on time
+    function showGreeting() {
+      const hour = new Date().getHours();
+      let message = '';
+
+      if (hour >= 5 && hour < 12) {
+        message = '☀️ Good Morning, Intern!';
+      } else if (hour >= 12 && hour < 17) {
+        message = '🌤️ Good Afternoon, Intern!';
+      } else if (hour >= 17 && hour < 21) {
+        message = '🌇 Good Evening, Intern!';
+      } else {
+        message = '🌙 Good Night, Intern!';
+      }
+
+      document.getElementById('greetMsg').textContent = message;
+      alert(message);
+    }
+
+    // PART 3 — Add two numbers
+    function addNumbers() {
+      const a = parseFloat(document.getElementById('num1').value);
+      const b = parseFloat(document.getElementById('num2').value);
+
+      if (isNaN(a) || isNaN(b)) {
+        document.getElementById('calcResult').textContent = '⚠️ Enter valid numbers!';
+        return;
+      }
+
+      document.getElementById('calcResult').textContent = a + ' + ' + b + ' = ' + (a + b);
+    }
+  </script>
+
+</body>
+</html>
